@@ -462,7 +462,14 @@ export async function handleDemoRequest(fullPath, { method = 'GET', body = null 
   }
 
   // MASTER DATA
-  if (path === '/api/v1/master-data/registry') return ok(DEMO_REGISTRY);
+  if (path === '/api/v1/master-data/registry') {
+    const list = Object.entries(DEMO_REGISTRY).map(([key, cfg]) => ({
+      entity: key,
+      label: cfg.label,
+      fields: cfg.fields || []
+    }));
+    return ok(list);
+  }
   const mdMatch = path.match(/^\/api\/v1\/master-data\/([^/]+)(?:\/([^/]+))?$/);
   if (mdMatch) {
     const entity = mdMatch[1];

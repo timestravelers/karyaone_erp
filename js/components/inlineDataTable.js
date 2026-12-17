@@ -354,7 +354,7 @@ export function renderInlineDataTable(container, {
                       ` : `
                         <button class="btn btn-sm dt-open-form" title="Form View &amp; Chatter">${iconHtml('form', 14)}</button>
                         ${onSaveRow ? `<button class="btn btn-sm dt-edit-row" title="Edit Inline">${iconHtml('edit', 14)}</button>` : ''}
-                        ${customActions.map((ca, idx) => (ca.visible && !ca.visible(orig)) ? '' : `<button class="btn btn-sm ${ca.className || ''} dt-custom" data-cidx="${idx}" title="${escapeHtml(ca.title || ca.label)}">${ca.icon ? iconHtml(ca.icon, 13) : ''}${escapeHtml(ca.label)}</button>`).join('')}
+                        ${customActions.map((ca, idx) => (ca.visible && !ca.visible(r)) ? '' : `<button class="btn btn-sm ${ca.className || ''} dt-custom" data-cidx="${idx}" title="${escapeHtml(ca.title || ca.label)}">${ca.icon ? iconHtml(ca.icon, 13) : ''}${escapeHtml(ca.label)}</button>`).join('')}
                         ${onDeleteRow ? `<button class="btn btn-sm dt-del-row" title="Archive">${iconHtml('trash', 14)}</button>` : ''}
                       `}
                     </td>
