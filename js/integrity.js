@@ -44,7 +44,7 @@ export function openAboutDeveloperModal() {
       </div>
       <div style="padding:18px 20px;display:flex;flex-direction:column;gap:12px;line-height:1.6;">
         <div style="display:flex;align-items:center;gap:12px;">
-          <img src="/assets/karyaone-logo.jpg" alt="KaryaONE ERP" style="width:48px;height:48px;border-radius:10px;object-fit:cover;border:1px solid var(--border-color);" />
+          <img src="./assets/karyaone-logo.jpg" alt="KaryaONE ERP" style="width:48px;height:48px;border-radius:10px;object-fit:cover;border:1px solid var(--border-color);" />
           <div>
             <div style="font-size:15px;font-weight:700;">${escapeHtml(DEV_INFO.name)}</div>
             <div style="font-size:12px;color:var(--text-secondary);">${escapeHtml(DEV_INFO.role)}</div>

@@ -600,10 +600,54 @@ export async function handleDemoRequest(fullPath, { method = 'GET', body = null 
   }
 
   // DYNAMIC / REPORTS
-  if (path === '/api/v1/dynamic/db-schema') return ok(Object.keys(store.master).map((t) => ({ table: t, rowCount: (store.master[t] || []).length })));
+  if (path === '/api/v1/dynamic/db-schema') {
+    const schemaSource = {
+      purchase_orders: store.pos,
+      purchase_requisitions: store.prs,
+      sales_orders: store.sales_orders,
+      invoices: store.invoices,
+      stock_balance: store.stock_balance,
+      ...store.master
+    };
+    const schemaList = Object.entries(schemaSource).map(([tname, rows]) => {
+      const sample = (Array.isArray(rows) && rows[0]) || {};
+      const cols = Object.keys(sample).filter((k) => k !== 'items').map((col) => ({
+        name: col,
+        type: typeof sample[col] === 'number' ? 'numeric' : 'text'
+      }));
+      return {
+        table_name: tname,
+        label: tname.replace(/_/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase()),
+        row_count: Array.isArray(rows) ? rows.length : 0,
+        columns: cols.length ? cols : [{ name: 'id', type: 'text' }, { name: 'name', type: 'text' }]
+      };
+    });
+    return ok(schemaList);
+  }
   if (path === '/api/v1/dynamic/report-templates') return m === 'GET' ? ok(store.report_templates) : ok((store.report_templates.unshift({ id: uid('rt'), ...(body || {}) }), store.report_templates[0]));
+  if (path.startsWith('/api/v1/dynamic/report-templates/')) return ok({ id: path.split('/').pop(), ...(body || {}) });
   if (path === '/api/v1/dynamic/forms' || path.startsWith('/api/v1/dynamic/forms/')) return ok([]);
-  if (path === '/api/v1/dynamic/designer-query') return ok(store.master.products || []);
+  if (path === '/api/v1/dynamic/designer-query') {
+    const tname = (body && body.table_name) || 'purchase_orders';
+    const lookup = {
+      purchase_orders: store.pos,
+      purchase_requisitions: store.prs,
+      sales_orders: store.sales_orders,
+      invoices: store.invoices,
+      stock_balance: store.stock_balance,
+      ...store.master
+    };
+    return ok({ rows: (lookup[tname] || []).slice(0, (body && body.limit) || 50) });
+  }
+  if (path.startsWith('/api/v1/dynamic/reports/')) {
+    const rname = decodeURIComponent(path.split('/').pop());
+    if (/procurement|po/i.test(rname)) return ok(store.pos);
+    if (/sales|so/i.test(rname)) return ok(store.sales_orders);
+    if (/inventory|stock/i.test(rname)) return ok(store.stock_balance);
+    if (/finance|invoice/i.test(rname)) return ok(store.invoices);
+    if (/project/i.test(rname)) return ok(store.master.projects);
+    return ok(store.pos);
+  }
 
   // BACKUP & RESTORE
   if (path === '/api/v1/system/backup/groups') {

@@ -15,7 +15,7 @@ export async function renderReportsDesignerPage(container) {
   const forms = formsRes.data || [];
   const dbTables = schemaRes.data || [];
   const company = compRes.data || {};
-  const companyLogoUrl = company.logo_data || '/assets/karyaone-logo.jpg';
+  const companyLogoUrl = company.logo_data || './assets/karyaone-logo.jpg';
 
   const defaultTable = dbTables.find((t) => t.table_name === 'purchase_orders') || dbTables[0] || { table_name: 'products', columns: [] };
 

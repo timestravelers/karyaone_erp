@@ -140,7 +140,7 @@ export function renderHomeLauncher(container, { user, erpConfig, onLaunchApp }) 
       <div class="odoo-home" style="max-width:1180px;margin:0 auto;">
         <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px;width:100%;margin-bottom:14px;">
           <div style="display:flex;align-items:center;gap:12px;">
-            <img src="/assets/karyaone-logo.jpg" alt="KaryaOne ERP" style="width:46px;height:46px;border-radius:12px;object-fit:cover;border:1px solid var(--border-color);" />
+            <img src="./assets/karyaone-logo.jpg" alt="KaryaOne ERP" style="width:46px;height:46px;border-radius:12px;object-fit:cover;border:1px solid var(--border-color);" />
             <div style="text-align:left;">
               <h2 style="margin:0;font-size:20px;font-weight:700;">Selamat Datang, ${escapeHtml(user.fullName)}</h2>
               <div style="font-size:12.5px;color:var(--text-secondary);">KaryaOne ERP • Klik 1x untuk lihat info modul • <strong>Double-click</strong> ikon untuk membuka</div>
