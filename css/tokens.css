@@ -1,0 +1,94 @@
+:root,
+[data-theme="light"] {
+  --bg-app: #f3faf7;
+  --bg-surface: #ffffff;
+  --bg-surface-2: #f8fbfa;
+  --bg-muted: #f1f5f9;
+  --bg-topbar: #ffffff;
+  --text-topbar: #1f2937;
+  --text-primary: #1f2937;
+  --text-secondary: #4b5563;
+  --text-muted: #6b7280;
+  --border-color: #e5e7eb;
+  --accent: #00a09d;
+  --accent-hover: #008784;
+  --accent-soft: #e6f7f6;
+  --odoo-purple: #714B67;
+  --success: #16a34a;
+  --warning: #d97706;
+  --danger: #dc2626;
+  --info: #0284c7;
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.06);
+  --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.1);
+  --radius: 8px;
+}
+
+[data-theme="dark"] {
+  --bg-app: #0f1419;
+  --bg-surface: #182026;
+  --bg-surface-2: #202b33;
+  --bg-muted: #1e293b;
+  --bg-topbar: #141a1f;
+  --text-topbar: #f1f5f9;
+  --text-primary: #f1f5f9;
+  --text-secondary: #cbd5e1;
+  --text-muted: #94a3b8;
+  --border-color: #293540;
+  --accent: #18b394;
+  --accent-hover: #14967c;
+  --accent-soft: rgba(24, 179, 148, 0.16);
+  --success: #34d399;
+  --warning: #fbbf24;
+  --danger: #f87171;
+  --info: #38bdf8;
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.35);
+  --shadow-md: 0 10px 30px rgba(0, 0, 0, 0.45);
+}
+
+/* Odoo Background Theme Presets */
+[data-bg="slate"] { --bg-app: #f3faf7; --accent: #00a09d; --accent-hover: #008784; --accent-soft: #e6f7f6; }
+[data-bg="indigo"] { --bg-app: #f6f2f5; --accent: #714B67; --accent-hover: #5b3b53; --accent-soft: #f3e8f0; }
+[data-bg="ocean"] { --bg-app: linear-gradient(135deg, #e0f2fe 0%, #f0f9ff 100%); --accent: #0284c7; --accent-hover: #0369a1; --accent-soft: #e0f2fe; }
+[data-bg="emerald"] { --bg-app: linear-gradient(135deg, #d1fae5 0%, #ecfdf5 100%); --accent: #059669; --accent-hover: #047857; --accent-soft: #d1fae5; }
+[data-bg="warm"] { --bg-app: linear-gradient(135deg, #fef3c7 0%, #fffbeb 100%); --accent: #d97706; --accent-hover: #b45309; --accent-soft: #fef3c7; }
+[data-bg="midnight"] { --bg-app: linear-gradient(135deg, #090d16 0%, #1e1b4b 100%); --accent: #18b394; --accent-hover: #14967c; --accent-soft: rgba(24,179,148,0.18); }
+
+/* Ensure readable text on dark midnight canvas even when light theme is active */
+[data-bg="midnight"] .odoo-home,
+[data-bg="midnight"] .odoo-home .odoo-tile-label {
+  color: #f8fafc;
+}
+
+[data-theme="dark"][data-bg="slate"] { --bg-app: #0f1419; --accent-soft: rgba(0, 160, 157, 0.22); }
+[data-theme="dark"][data-bg="indigo"] { --bg-app: #181116; --accent-soft: rgba(168, 85, 145, 0.25); }
+[data-theme="dark"][data-bg="ocean"] { --bg-app: linear-gradient(135deg, #0b192c 0%, #102a43 100%); --accent-soft: rgba(2, 132, 199, 0.24); }
+[data-theme="dark"][data-bg="emerald"] { --bg-app: linear-gradient(135deg, #071e18 0%, #0d2b22 100%); --accent-soft: rgba(5, 150, 105, 0.24); }
+[data-theme="dark"][data-bg="warm"] { --bg-app: linear-gradient(135deg, #1c150c 0%, #291d0e 100%); --accent-soft: rgba(217, 119, 6, 0.24); }
+[data-theme="dark"][data-bg="midnight"] { --bg-app: linear-gradient(135deg, #090d16 0%, #1e1b4b 100%); --accent-soft: rgba(24, 179, 148, 0.22); }
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: "Inter", "Segoe UI", Roboto, -apple-system, sans-serif;
+  background: var(--bg-app);
+  background-attachment: fixed;
+  color: var(--text-primary);
+  font-size: 13px;
+  line-height: 1.45;
+  min-height: 100vh;
+}
+
+@media print {
+  header.topbar-header,
+  .toolbar button,
+  .toolbar select,
+  .dt-footer,
+  .tabs-bar,
+  .toast-container,
+  .erp-dev-footer {
+    display: none !important;
+  }
+  body { background: #fff !important; color: #000 !important; }
+  .page-workspace { padding-bottom: 0 !important; }
+  .card { box-shadow: none !important; border: none !important; padding: 0 !important; }
+}
